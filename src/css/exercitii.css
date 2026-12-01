@@ -1,0 +1,387 @@
+.exercitii-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.ex-header .subtitle,
+.topbar-title-group .subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6f4e96;
+  text-transform: uppercase;
+}
+
+.ex-header h1 {
+  font-size: 2rem;
+  color: #261e35;
+  margin: 0.35rem 0 1.25rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #e2d8ee;
+  background: #ffffff;
+  color: #55476b;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: #f7f3fc;
+}
+
+.filter-btn.active {
+  background: #6f4e96;
+  color: #ffffff;
+  border-color: #6f4e96;
+}
+
+/* GRID CAPITOLE (ECRAN 1) */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .ex-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ex-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ex-card {
+  background: #ffffff;
+  border: 1px solid #e6ddf2;
+  border-radius: 16px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ex-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(111, 78, 150, 0.09);
+  border-color: #d4c4e8;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.class-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6f4e96;
+  letter-spacing: 0.04em;
+}
+
+.count-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #f4effa;
+  color: #6f4e96;
+}
+
+.card-title {
+  font-size: 1.12rem;
+  color: #261e35;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.btn-open {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: #6f4e96;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn-open:hover {
+  background: #5b3e7d;
+}
+
+/* WORKSPACE SPLIT-VIEW (ECRAN 2) */
+.workspace-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #6f4e96;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.btn-back:hover {
+  text-decoration: underline;
+}
+
+.topbar-title-group h1 {
+  font-size: 1.65rem;
+  color: #261e35;
+  margin: 0.2rem 0 0;
+}
+
+.problem-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid #e2d8ee;
+  background: #ffffff;
+  color: #4f4166;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill-btn.solved {
+  background: #eef9f2;
+  border-color: #b7e4c7;
+  color: #1b693c;
+}
+
+.pill-btn.current {
+  background: #6f4e96;
+  border-color: #6f4e96;
+  color: #ffffff;
+}
+
+/* CELE 2 COLOANE */
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .split-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel,
+.empty-box {
+  background: #ffffff;
+  border: 1px solid #e6ddf2;
+  border-radius: 18px;
+  padding: 1.65rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.problem-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6f4e96;
+}
+
+.solved-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #eef9f2;
+  color: #1b693c;
+}
+
+.statement-text {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #261e35;
+  white-space: pre-line;
+}
+
+.hint-area {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f0eaf7;
+}
+
+.btn-hint {
+  background: #f4effa;
+  color: #6f4e96;
+  border: 1px solid #e2d8ee;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-hint:hover {
+  background: #ebe2f7;
+}
+
+.hint-box {
+  margin-top: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: #faf7fd;
+  border: 1px solid #e6ddf2;
+  color: #3a2e4d;
+  font-size: 0.93rem;
+}
+
+.hint-box p {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+/* EDITOR DE COD (COLOANA DREAPTA) */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #55476b;
+  margin-bottom: 0.75rem;
+}
+
+.editor-lang {
+  background: #f4effa;
+  color: #6f4e96;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.code-editor {
+  width: 100%;
+  min-height: 270px;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #2f2842;
+  background: #1e1a2b;
+  color: #f4effa;
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.code-editor:focus {
+  outline: none;
+  border-color: #8b66b8;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn-compare {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: #6f4e96;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-compare:hover {
+  background: #5b3e7d;
+}
+
+.btn-mark {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1.5px solid #dfd4ee;
+  background: #f4effa;
+  color: #4f386e;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-mark.marked {
+  background: #eef9f2;
+  border-color: #b7e4c7;
+  color: #1b693c;
+}
+
+.official-solution {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: #f8f5fc;
+  border: 1px solid #e2d8ee;
+}
+
+.solution-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6f4e96;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.official-solution pre {
+  margin: 0;
+  background: #1e1a2b;
+  color: #e9dff7;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}

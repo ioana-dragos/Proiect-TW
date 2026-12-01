@@ -1,0 +1,216 @@
+.plan-container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem 1.5rem;
+  color: #1f2937;
+}
+
+/* TITLU PAGINA */
+.plan-header {
+  margin-bottom: 1.75rem;
+}
+
+.subtitle {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6d28d9;
+  margin-bottom: 0.4rem;
+}
+
+.plan-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2e294e;
+  margin: 0;
+}
+
+/* CARD ADAUGARE ACTIVITATE */
+.add-card {
+  background-color: #f8f7fc;
+  border: 1px solid #ede9fe;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.add-card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2e294e;
+  margin: 0 0 1.1rem 0;
+}
+
+.add-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.input-group.grow {
+  flex: 1;
+  min-width: 260px;
+}
+
+.input-group.date-group {
+  width: 210px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.input-group input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1f2937;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input::placeholder {
+  color: #9ca3af;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.btn-add {
+  background-color: #ddd6fe;
+  color: #3b2d63;
+  border: none;
+  border-radius: 10px;
+  padding: 0.78rem 1.4rem;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-add:hover {
+  background-color: #c4b5fd;
+  color: #2e1065;
+}
+
+/* SECTIUNEA CU LISTA */
+.list-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2e294e;
+  margin: 0 0 1rem 0;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.task-card:hover {
+  border-color: #ddd6fe;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+/* Ascundem checkbox-ul standard si desenam unul mov rotunjit */
+.task-left input[type="checkbox"] {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5b21b6;
+  background-color: #ffffff;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.task-card.completed .custom-checkbox {
+  background-color: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+.task-text {
+  font-size: 15px;
+  color: #1f2937;
+  transition: color 0.15s ease;
+}
+
+.task-card.completed .task-text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.task-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.task-date {
+  font-size: 13.5px;
+  color: #6b7280;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: #9ca3af;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.task-card:hover .btn-delete {
+  opacity: 1;
+}
+
+.btn-delete:hover {
+  background-color: #fee2e2;
+  color: #dc2626;
+}

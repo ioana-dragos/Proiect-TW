@@ -1,0 +1,108 @@
+.lectie-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: var(--bg-accent-soft);
+  color: var(--text-purple);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.loading-msg {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.lectie-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-purple);
+  border-radius: 18px;
+  padding: 36px 40px;
+}
+
+.lectie-clasa {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-purple);
+  margin-bottom: 8px;
+}
+
+.lectie-titlu {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 24px;
+}
+
+.lectie-teorie {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.lectie-teorie p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--text-main);
+}
+
+.lectie-cod {
+  margin-top: 6px;
+  background-color: #faf8ff;
+  border: 1px solid #ede9fe;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3b0764;
+  overflow-x: auto;
+}
+
+.lectie-butoane {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #f0ecf9;
+}
+
+.btn-exercitii {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #f4f2f9;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-exercitii:hover {
+  background-color: #e9e5f5;
+}
+
+.btn-quiz {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background-color: var(--bg-accent-soft);
+  color: var(--text-purple);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-quiz:hover {
+  opacity: 0.85;
+}

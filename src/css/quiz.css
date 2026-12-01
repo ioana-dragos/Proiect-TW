@@ -1,0 +1,243 @@
+.quiz-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.quiz-header .subtitle,
+.active-header .subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6f4e96;
+  text-transform: uppercase;
+}
+
+.quiz-header h1,
+.active-header h1 {
+  font-size: 2rem;
+  color: #261e35;
+  margin: 0.35rem 0 1.25rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #e2d8ee;
+  background: #ffffff;
+  color: #55476b;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: #f7f3fc;
+  border-color: #d2c2e6;
+}
+
+.filter-btn.active {
+  background: #6f4e96;
+  color: #ffffff;
+  border-color: #6f4e96;
+}
+
+/* GRID CU 3 CARTONASE PE RAND */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .quiz-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .quiz-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quiz-card {
+  background: #ffffff;
+  border: 1px solid #e6ddf2;
+  border-radius: 16px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(111, 78, 150, 0.09);
+  border-color: #d4c4e8;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.class-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6f4e96;
+  letter-spacing: 0.04em;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.status-badge.done {
+  background: #f0e9f9;
+  color: #6f4e96;
+}
+
+.status-badge.pending {
+  background: #f5f3f8;
+  color: #786d8a;
+}
+
+.card-title {
+  font-size: 1.12rem;
+  color: #261e35;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.btn-start {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: none;
+  background: #6f4e96;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-start:hover {
+  background: #5b3e7d;
+}
+
+/* ECRAN REZOLVARE QUIZ */
+.active-quiz-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #6f4e96;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.btn-back:hover {
+  text-decoration: underline;
+}
+
+.question-box {
+  background: #ffffff;
+  border: 1px solid #e6ddf2;
+  border-radius: 18px;
+  padding: 2rem;
+}
+
+.q-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6f4e96;
+}
+
+.q-text {
+  font-size: 1.35rem;
+  color: #261e35;
+  margin: 0.6rem 0 1.4rem;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #dfd4ee;
+  font-size: 1rem;
+  color: #261e35;
+  margin-bottom: 1.25rem;
+  box-sizing: border-box;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #6f4e96;
+}
+
+.feedback-box {
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.feedback-box.correct {
+  background: #eef9f2;
+  border: 1px solid #bfe6ce;
+  color: #1b693c;
+}
+
+.feedback-box.wrong {
+  background: #fdf1f1;
+  border: 1px solid #f2c4c4;
+  color: #8f2d2d;
+}
+
+.feedback-box p {
+  margin: 0.4rem 0 0;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 12px;
+  border: none;
+  background: #ebe2f7;
+  color: #3f2b59;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #6f4e96;
+  color: #ffffff;
+}
+
+.result-box {
+  text-align: center;
+}
