@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { supabase } from './supabase.js';
+import { adminData, initAdminData } from './admin.svelte.js';
 
 /** @type {any} */
 export const exercitiiState = $state({
@@ -19,30 +20,37 @@ export const exercitiiState = $state({
 
 export async function incarcaCapitoleExercitii() {
   exercitiiState.seIncarca = true;
+  initAdminData();
 
-  const { data: capitole, error } = await supabase
-    .from('capitole')
-    .select('id_capitol, denumire, clasa')
-    .gte('id_capitol', 6)
-    .lte('id_capitol', 17)
-    .order('id_capitol', { ascending: true });
+  let capitoleLista = adminData.capitole.map((c) => ({
+    id_capitol: c.id,
+    denumire: c.titlu,
+    clasa: c.clasa
+  }));
 
-  if (error) {
-    console.error('Eroare la citire capitole:', error.message);
-    exercitiiState.seIncarca = false;
-    return;
+  try {
+    const { data: capitole, error } = await supabase
+      .from('capitole')
+      .select('id_capitol, denumire, clasa')
+      .gte('id_capitol', 6)
+      .lte('id_capitol', 17)
+      .order('id_capitol', { ascending: true });
+
+    if (!error && capitole && capitole.length > 0) {
+      capitoleLista = capitole;
+    }
+  } catch {
+    // Folosim capitolele din store-ul local dacă Supabase nu răspunde
   }
 
-  const { data: toateExercitiile } = await supabase
-    .from('exercitii')
-    .select('id_exercitiu, id_capitol');
-
   const numarPerCapitol = new Map();
-  (toateExercitiile || []).forEach((ex) => {
-    numarPerCapitol.set(ex.id_capitol, (numarPerCapitol.get(ex.id_capitol) || 0) + 1);
+  adminData.exercitii.forEach((ex) => {
+    if (ex.enunt && ex.enunt.trim().length > 0) {
+      numarPerCapitol.set(ex.id_capitol, (numarPerCapitol.get(ex.id_capitol) || 0) + 1);
+    }
   });
 
-  exercitiiState.listaCapitole = (capitole || []).map((c) => ({
+  exercitiiState.listaCapitole = capitoleLista.map((c) => ({
     id: c.id_capitol,
     titlu: c.denumire,
     clasa: c.clasa,
@@ -54,20 +62,36 @@ export async function incarcaCapitoleExercitii() {
 
 export async function deschideCapitol(capitol) {
   exercitiiState.seIncarca = true;
+  initAdminData();
 
-  const { data, error } = await supabase
-    .from('exercitii')
-    .select('id_exercitiu, enunt, raspuns_corect, explicatie')
-    .eq('id_capitol', capitol.id)
-    .order('id_exercitiu', { ascending: true });
+  let lista = adminData.exercitii
+    .filter((ex) => ex.id_capitol === capitol.id && ex.enunt && ex.enunt.trim().length > 0)
+    .map((ex) => ({
+      id_exercitiu: ex.id,
+      titlu: ex.titlu,
+      dificultate: ex.dificultate,
+      enunt: ex.enunt,
+      raspuns_corect: ex.raspuns_corect,
+      explicatie: ex.explicatie
+    }));
 
-  if (error) {
-    console.error('Eroare la incarcarea exercitiilor:', error.message);
-    exercitiiState.seIncarca = false;
-    return;
+  if (lista.length === 0) {
+    try {
+      const { data, error } = await supabase
+        .from('exercitii')
+        .select('id_exercitiu, enunt, raspuns_corect, explicatie')
+        .eq('id_capitol', capitol.id)
+        .order('id_exercitiu', { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        lista = data;
+      }
+    } catch {
+      // Ignorăm eroarea de rețea și păstrăm lista locală
+    }
   }
 
-  exercitiiState.exercitii = data || [];
+  exercitiiState.exercitii = lista;
   exercitiiState.capitolActiv = capitol;
   exercitiiState.indexCurent = 0;
   exercitiiState.arataExplicatie = false;

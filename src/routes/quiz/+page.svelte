@@ -5,6 +5,10 @@
     quizState,
     incarcaQuizuri,
     incepeQuiz,
+    selecteazaVarianta,
+    obtineVariante,
+    obtineTextRaspunsCorect,
+    esteVariantaCorecta,
     verificaRaspuns,
     urmatoareaIntrebare,
     inapoiLaLista
@@ -119,6 +123,8 @@
 
       {:else}
         {@const intrebare = quizState.intrebari[quizState.indexCurent]}
+        {@const variante = obtineVariante(intrebare)}
+        {@const raspunsCorectText = obtineTextRaspunsCorect(intrebare)}
         <div class="question-box">
           <span class="q-counter">
             Întrebarea {quizState.indexCurent + 1} din {quizState.intrebari.length}
@@ -126,20 +132,43 @@
 
           <h2 class="q-text">{intrebare.enunt}</h2>
 
-          <input
-            type="text"
-            class="answer-input"
-            placeholder="Scrie răspunsul tău aici..."
-            bind:value={quizState.raspunsUtilizator}
-            disabled={quizState.verificat}
-          />
+          {#if variante.length > 0}
+            <div class="mc-options-list" role="radiogroup" aria-label="Variante de răspuns">
+              {#each variante as opt}
+                {@const isSelected = quizState.raspunsUtilizator === opt.text}
+                {@const isCorrectOption = esteVariantaCorecta(intrebare, opt)}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  class="mc-option-btn"
+                  class:selected={isSelected && !quizState.verificat}
+                  class:correct={quizState.verificat && isCorrectOption}
+                  class:wrong={quizState.verificat && isSelected && !isCorrectOption}
+                  disabled={quizState.verificat}
+                  onclick={() => selecteazaVarianta(opt.text)}
+                >
+                  <span class="mc-option-key">{opt.key}</span>
+                  <span class="mc-option-text">{opt.text}</span>
+                </button>
+              {/each}
+            </div>
+          {:else}
+            <input
+              type="text"
+              class="answer-input"
+              placeholder="Scrie răspunsul tău aici..."
+              bind:value={quizState.raspunsUtilizator}
+              disabled={quizState.verificat}
+            />
+          {/if}
 
           {#if quizState.verificat}
             <div class="feedback-box" class:correct={quizState.esteCorect} class:wrong={!quizState.esteCorect}>
               <strong>
                 {quizState.esteCorect
                   ? 'Corect!'
-                  : `Greșit. Răspunsul corect este: ${intrebare.raspuns_corect}`}
+                  : `Greșit. Răspunsul corect este: ${raspunsCorectText}`}
               </strong>
               {#if intrebare.explicatie}
                 <p>{intrebare.explicatie}</p>
@@ -152,7 +181,11 @@
                 : 'Finalizează quiz-ul'}
             </button>
           {:else}
-            <button class="btn-primary" onclick={verificaRaspuns}>
+            <button
+              class="btn-primary"
+              disabled={!quizState.raspunsUtilizator.trim()}
+              onclick={verificaRaspuns}
+            >
               Trimite răspunsul
             </button>
           {/if}
