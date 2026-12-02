@@ -52,17 +52,18 @@ Toți membrii echipei vor participa la testarea aplicației și la rezolvarea ev
 - Adăugarea activităților și a termenelor-limită.
 - Marcarea activităților ca fiind finalizate.
 - Ștergerea activităților din planul de studiu.
-
-### Funcționalități de implementat
-
-- Crearea unui cont și autentificarea în aplicație.
-- Realizarea paginii de progres și urmărirea rezultatelor obținute.
-- Vizualizarea istoricului quiz-urilor rezolvate, împreună cu data și punctajul obținut.
-- Realizarea paginii de administrare.
+- Crearea unui cont și autentificarea în aplicație, cu diferențierea rolurilor (Elev și Profesor).
+- Deconectarea din cont (Logout) din orice pagină a aplicației.
+- Accesarea panoului de administrare exclusiv de către utilizatorii cu rol de Profesor.
 - Adăugarea, modificarea și ștergerea exercițiilor.
 - Adăugarea și modificarea întrebărilor pentru quiz-uri.
 - Gestionarea răspunsurilor corecte și a explicațiilor.
 - Vizualizarea și gestionarea conturilor utilizatorilor.
+
+### Funcționalități de implementat
+
+- Realizarea paginii de progres și urmărirea rezultatelor obținute.
+- Vizualizarea istoricului quiz-urilor rezolvate, împreună cu data și punctajul obținut.
 
 ### Funcționalități opționale
 
