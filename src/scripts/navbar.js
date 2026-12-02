@@ -5,7 +5,7 @@ export const navItems = [
   { name: 'Quiz', path: '/quiz' },
   { name: 'Progres', path: '/progres' },
   { name: 'Plan de studiu', path: '/plan-studiu' },
-  { name: 'Administrator', path: '/admin' }
+  { name: 'Administrator', path: '/admin', role: 'PROFESOR' }
 ];
 
 /**

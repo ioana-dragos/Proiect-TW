@@ -2,7 +2,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 60px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 48px;
   background-color: #ffffff;
   border-bottom: 2px solid #ede9fe; /* Linia subțire mov deschis */
 }
@@ -17,7 +19,8 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .nav-link {
@@ -42,4 +45,25 @@
   background-color: #ede9fe;
   color: #5b21b6;
   font-weight: 600;
+}
+
+.nav-user-pill {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b21b6;
+  background-color: #f5f3ff;
+  border: 1px solid #ede9fe;
+  padding: 7px 12px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.logout-btn {
+  font-family: inherit;
+  color: #6b7280;
+}
+
+.logout-btn:hover {
+  color: #b91c1c;
+  background-color: #fef2f2;
 }
