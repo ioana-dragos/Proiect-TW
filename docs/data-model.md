@@ -2,7 +2,7 @@
 
 Diagrama de mai jos prezintă modelul preliminar al bazei de date, entitățile și relațiile dintre acestea.
 
-![Diagrama modelului de date](diagrama..png)
+![Diagrama modelului de date](DiagBazeDate.png)
 
 ## Endpoint-uri principale
 
