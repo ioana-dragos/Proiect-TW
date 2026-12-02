@@ -132,7 +132,7 @@
                                                 </a>
 
                                                 <a
-                                                    href="/capitole/{cap.id}/exercitii"
+                                                    href="/exercitii"
                                                     class="btn-exercitii"
                                                 >
                                                     Exerciții

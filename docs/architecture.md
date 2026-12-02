@@ -4,7 +4,7 @@
 
 Diagrama de mai jos prezintă componentele principale ale aplicației și comunicarea dintre acestea.
 
-![Diagrama arhitecturii aplicației](diagramaArhitectura.png)
+![Diagrama arhitecturii aplicației](diagramaEtapa3.png)
 
 ## Componentele aplicației
 

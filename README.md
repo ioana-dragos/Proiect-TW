@@ -36,27 +36,33 @@ Echipa proiectului este formată din:
 
 Toți membrii echipei vor participa la testarea aplicației și la rezolvarea eventualelor probleme.
 
-## 6. Funcționalitățile propuse
+## 6. Funcționalități implementate și de implementat
 
-### Funcționalități pentru elev
+### Funcționalități implementate
+
+- Vizualizarea capitolelor de informatică.
+- Afișarea exercițiilor asociate capitolelor.
+- Filtrarea quiz-urilor în funcție de clasă.
+- Rezolvarea quiz-urilor.
+- Verificarea răspunsurilor introduse.
+- Afișarea punctajului obținut după finalizarea unui quiz.
+- Afișarea răspunsurilor corecte și a explicațiilor.
+- Salvarea rezultatelor quiz-urilor în baza de date.
+- Crearea unui plan de studiu.
+- Adăugarea activităților și a termenelor-limită.
+- Marcarea activităților ca fiind finalizate.
+- Ștergerea activităților din planul de studiu.
+
+### Funcționalități de implementat
 
 - Crearea unui cont și autentificarea în aplicație.
-- Vizualizarea capitolelor de informatică.
-- Accesarea exercițiilor și quiz-urilor.
-- Rezolvarea exercițiilor și quiz-urilor.
-- Afișarea punctajului după terminarea unui quiz.
-- Afișarea explicațiilor pentru răspunsurile greșite.
-- Crearea unui plan de studiu, în care poate adăuga activități și termene-limită.
-- Marcarea activităților ca fiind finalizate.
-- Vizualizarea quiz-urilor rezolvate, împreună cu data și punctajul obținut.
-
-### Funcționalități pentru administrator
-
+- Realizarea paginii de progres și urmărirea rezultatelor obținute.
+- Vizualizarea istoricului quiz-urilor rezolvate, împreună cu data și punctajul obținut.
+- Realizarea paginii de administrare.
 - Adăugarea, modificarea și ștergerea exercițiilor.
 - Adăugarea și modificarea întrebărilor pentru quiz-uri.
 - Gestionarea răspunsurilor corecte și a explicațiilor.
-- Vizualizarea listei cu utilizatorii înregistrați.
-- Gestionarea conturilor utilizatorilor.
+- Vizualizarea și gestionarea conturilor utilizatorilor.
 
 ### Funcționalități opționale
 
@@ -70,3 +76,31 @@ Toți membrii echipei vor participa la testarea aplicației și la rezolvarea ev
 - **JavaScript** – pentru funcțiile interactive și comunicarea cu backendul.
 - **Java și Spring Boot** – pentru autentificare, gestionarea exercițiilor, calcularea punctajelor și salvarea datelor.
 - **PostgreSQL și Supabase** – pentru crearea și gestionarea bazei de date, unde vor fi păstrate conturile utilizatorilor, quiz-urile, rezultatele și planurile de studiu.
+- **Git și GitHub** – pentru gestionarea versiunilor și colaborarea în echipă.
+
+## 8. Structura documentației
+
+Documentația proiectului este organizată în folderul docs/:
+
+- [Arhitectura aplicației](docs/architecture.md)
+- [Modelul de date](docs/data-model.md)
+- [Cerințe](docs/requirements.md)
+- [Cazuri de utilizare](docs/use-cases.md)
+- [Planul de implementare](docs/implementation-plan.md)
+- [Testare](docs/testing.md)
+
+## 9. Instalare și pornire
+
+### Cerințe preliminare
+
+- Node.js
+- npm
+
+### Pornirea aplicației
+
+- Se descarcă proiectul de pe GitHub.
+- Se deschide terminalul în folderul proiectului.
+- În terminal se rulează comanda npm install pentru instalarea dependențelor.
+- După instalare, se pornește aplicația folosind comanda npm run dev.
+- Aplicația se deschide în browser accesând http://localhost:5173.
+

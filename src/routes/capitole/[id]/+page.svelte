@@ -47,7 +47,7 @@
       </div>
 
       <div class="lectie-butoane">
-        <a href="/capitole/{lectie.id}/exercitii" class="btn-exercitii">Exerciții</a>
+        <a href="/exercitii" class="btn-exercitii">Exerciții</a>
         <a href="/quiz?capitol={lectie.id}&clasa={lectie.clasa}" class="btn-quiz">Quiz</a>
       </div>
     </article>
