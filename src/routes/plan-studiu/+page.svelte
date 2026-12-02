@@ -36,7 +36,6 @@
     <h1>Planul meu de studiu</h1>
   </header>
 
-  <!-- CARDUL DE ADAUGARE -->
   <section class="add-card">
     <h2>O activitate nouă</h2>
 
@@ -65,7 +64,6 @@
     </form>
   </section>
 
-  <!-- LISTA DE ACTIVITATI -->
   <section class="list-section">
     <h3 class="list-title">
       Activitățile mele · {finalizate} din {total} finalizate

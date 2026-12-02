@@ -35,7 +35,6 @@
 
 <div class="quiz-page">
   {#if !quizState.quizActiv}
-    <!-- ECRAN 1: CATALOGUL CU 3 CARTONASE PE RAND -->
     <header class="quiz-header">
       <span class="subtitle">VERIFICĂ-ȚI CUNOȘTINȚELE</span>
       <h1>Quiz-uri pe capitole</h1>
@@ -94,7 +93,6 @@
     </div>
 
   {:else}
-    <!-- ECRAN 2: REZOLVAREA QUIZ-ULUI SELECTAT -->
     <div class="active-quiz-wrapper">
       <button class="btn-back" onclick={inapoiLaLista}>
         ← Înapoi la toate quiz-urile
