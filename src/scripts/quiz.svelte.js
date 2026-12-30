@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { supabase } from './supabase.js';
 import { adminData, initAdminData } from './admin.svelte.js';
-
+import { quizClasa11 } from './quiz-clasa11.js';
 
 /** @type {any} */
 export const quizState = $state({
@@ -9,7 +9,6 @@ export const quizState = $state({
   seIncarca: true,
   filtruClasa: 'toate',
 
-  // Starea pentru quiz-ul activ 
   quizActiv: null,
   intrebari: [],
   indexCurent: 0,
@@ -20,40 +19,66 @@ export const quizState = $state({
   finalizat: false
 });
 
-// Incarca toate quiz-urile + clasa din capitole + statusul din rezultate
 export async function incarcaQuizuri() {
   quizState.seIncarca = true;
   initAdminData();
 
   const mapaRezultate = new Map();
+  let quizuriDb = [];
+
   try {
-    const { data: rezultate } = await supabase
-      .from('rezultate')
-      .select('id_quiz, punctaj')
-      .order('id_rezultat', { ascending: false });
+    const [{ data: rezultate }, { data: qDb }] = await Promise.all([
+      supabase
+        .from('rezultate')
+        .select('id_quiz, punctaj')
+        .order('id_rezultat', { ascending: false }),
+      supabase
+        .from('quiz')
+        .select('id_quiz, titlu, id_capitol')
+        .order('id_quiz', { ascending: true })
+    ]);
 
     (rezultate || []).forEach((r) => {
       if (!mapaRezultate.has(r.id_quiz)) {
         mapaRezultate.set(r.id_quiz, r.punctaj);
       }
     });
+
+    quizuriDb = qDb || [];
   } catch {
-    // Continuăm fără rezultatele salvate dacă Supabase nu răspunde
   }
 
-  quizState.listaQuizuri = adminData.quizuri.map((q) => ({
-    id: q.id,
-    titlu: q.titlu,
-    clasa: q.clasa || 9,
-    id_capitol: q.id_capitol,
-    rezolvat: mapaRezultate.has(q.id),
-    punctaj: mapaRezultate.get(q.id) || null
-  }));
+  const titluriCuQuiz11 = new Set(quizClasa11.map((q) => q.capitol));
 
+  quizState.listaQuizuri = adminData.quizuri
+    .filter((q) => !(q.clasa === 11 && titluriCuQuiz11.has(q.titlu)))
+    .map((q) => ({
+      id: q.id,
+      titlu: q.titlu,
+      clasa: q.clasa || 9,
+      id_capitol: q.id_capitol,
+      rezolvat: mapaRezultate.has(q.id),
+      punctaj: mapaRezultate.get(q.id) || null
+    }));
+
+  const extraClasa11 = quizClasa11.map((q, idx) => {
+    const dinDb = quizuriDb.find((row) => row.titlu === q.titlu);
+    const idFinal = dinDb ? dinDb.id_quiz : 13 + idx;
+
+    return {
+      id: idFinal,
+      titlu: q.titlu,
+      clasa: 11,
+      id_capitol: dinDb ? dinDb.id_capitol : 14 + idx,
+      rezolvat: mapaRezultate.has(idFinal),
+      punctaj: mapaRezultate.get(idFinal) || null
+    };
+  });
+
+  quizState.listaQuizuri = [...quizState.listaQuizuri, ...extraClasa11];
   quizState.seIncarca = false;
 }
 
-// Deschide un quiz si ii incarca intrebarile din store / intrebari_quiz
 export async function incepeQuiz(quiz) {
   quizState.seIncarca = true;
   initAdminData();
@@ -82,7 +107,16 @@ export async function incepeQuiz(quiz) {
         intrebari = data;
       }
     } catch {
-      // Păstrăm lista locală dacă Supabase nu răspunde
+    }
+  }
+
+  if (intrebari.length === 0) {
+    const local11 = quizClasa11.find((q) => q.titlu === quiz.titlu);
+    if (local11) {
+      intrebari = local11.intrebari.map((i, idx) => ({
+        id_intrebare: idx + 1,
+        ...i
+      }));
     }
   }
 
@@ -96,6 +130,7 @@ export async function incepeQuiz(quiz) {
   quizState.finalizat = false;
   quizState.seIncarca = false;
 }
+
 export function obtineVariante(intrebare) {
   if (!intrebare) return [];
   return [
@@ -125,7 +160,6 @@ export function selecteazaVarianta(text) {
   quizState.raspunsUtilizator = text;
 }
 
-// Verifica raspunsul curent
 export function verificaRaspuns() {
   const intrebare = quizState.intrebari[quizState.indexCurent];
   if (!intrebare || !quizState.raspunsUtilizator.trim()) return;
@@ -141,7 +175,6 @@ export function verificaRaspuns() {
   quizState.verificat = true;
 }
 
-// Trece la urmatoarea intrebare sau salveaza rezultatul final
 export async function urmatoareaIntrebare() {
   if (quizState.indexCurent + 1 < quizState.intrebari.length) {
     quizState.indexCurent += 1;
@@ -160,12 +193,10 @@ export async function urmatoareaIntrebare() {
         }
       ]);
     } catch {
-      // Continuăm afișarea rezultatului chiar dacă salvarea în Supabase eșuează
     }
   }
 }
 
-// Revine la lista cu toate cartonasele
 export async function inapoiLaLista() {
   quizState.quizActiv = null;
   quizState.intrebari = [];

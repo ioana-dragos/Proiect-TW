@@ -50,7 +50,6 @@
   border-color: #6f4e96;
 }
 
-/* GRID CU 3 CARTONASE PE RAND */
 .quiz-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -282,11 +281,6 @@
   font-weight: 500;
 }
 
-.btn-primary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 .feedback-box {
   padding: 1rem 1.2rem;
   border-radius: 12px;
@@ -315,17 +309,23 @@
   padding: 0.85rem;
   border-radius: 12px;
   border: none;
-  background: #ebe2f7;
-  color: #3f2b59;
+  background: #6f4e96;
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.98rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s ease;
 }
 
-.btn-primary:hover {
-  background: #6f4e96;
+.btn-primary:hover:not(:disabled) {
+  background: #5b3e7d;
+}
+
+.btn-primary:disabled {
+  background: #c9b8df;
   color: #ffffff;
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 .result-box {

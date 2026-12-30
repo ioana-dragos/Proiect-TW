@@ -1,8 +1,17 @@
 {
-	"extends": "$app/tsconfig",
-	"compilerOptions": {
-		"allowJs": true,
-		"strict": true
-	},
-	"include": ["src", "vite.config.ts"]
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": true
+  },
+  "include": [
+    "src",
+    "test",
+    "*"
+  ],
+  "exclude": [
+    "src/service-worker"
+  ]
 }
